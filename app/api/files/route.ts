@@ -4,7 +4,7 @@ import path from 'path';
 
 // Storage paths
 const STORAGE_BASE_PATH = process.env.STORAGE_BASE_PATH || '/var/www/media/data';
-const PUBLIC_URL_BASE = process.env.PUBLIC_URL_BASE || 'https://media.raquibi.com/data';
+const PUBLIC_URL_BASE = process.env.PUBLIC_URL_BASE || 'https://upload.raquibi.com/data';
 
 interface FileInfo {
     name: string;

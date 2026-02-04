@@ -21,7 +21,7 @@ interface UploadResponse {
 
 // Get storage paths from environment variables
 const STORAGE_BASE_PATH = process.env.STORAGE_BASE_PATH || '/var/www/media/data';
-const PUBLIC_URL_BASE = process.env.PUBLIC_URL_BASE || 'https://media.raquibi.com/data';
+const PUBLIC_URL_BASE = process.env.PUBLIC_URL_BASE || 'https://upload.raquibi.com/data';
 
 export default async function handler(
     req: NextApiRequest,

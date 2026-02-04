@@ -10,7 +10,7 @@ A production-ready Next.js application for uploading PDF and video files to VPS 
 - ✅ **Progress Tracking** - Real-time upload progress with percentage
 - ✅ **File Type Detection** - Automatic categorization (PDF/Video)
 - ✅ **UUID Naming** - Secure file naming with unique identifiers
-- ✅ **Public URLs** - Instant access via `https://media.raquibi.com/data`
+- ✅ **Public URLs** - Instant access via `https://upload.raquibi.com/data`
 - ✅ **Error Handling** - Comprehensive validation and user-friendly errors
 
 ## 🛠️ Tech Stack
@@ -37,7 +37,7 @@ Create or update `.env.local`:
 ```env
 # Production paths (on VPS)
 STORAGE_BASE_PATH=/var/www/media/data
-PUBLIC_URL_BASE=https://media.raquibi.com/data
+PUBLIC_URL_BASE=https://upload.raquibi.com/data
 
 # Development paths (optional, for local testing)
 # STORAGE_BASE_PATH=./uploads
@@ -97,7 +97,7 @@ Ensure your Nginx configuration serves the media files:
 ```nginx
 server {
     listen 443 ssl http2;
-    server_name media.raquibi.com;
+    server_name upload.raquibi.com;
 
     # SSL configuration
     ssl_certificate /path/to/ssl/cert.pem;
@@ -151,7 +151,7 @@ upload-data-platform/
 5. **File type detection** determines storage path (`pdfs` or `videos`)
 6. **UUID naming** generates secure filename: `{uuid}.{ext}`
 7. **File storage** moves to `/var/www/media/data/{type}/{filename}`
-8. **Public URL returned**: `https://media.raquibi.com/data/{type}/{filename}`
+8. **Public URL returned**: `https://upload.raquibi.com/data/{type}/{filename}`
 9. **User can copy URL** and access file immediately
 
 ## 🔒 Security Features
@@ -203,7 +203,7 @@ Files are served directly through Next.js via port 3000 (or whichever port you u
 **Response:**
 ```json
 {
-  "url": "https://media.raquibi.com/data/videos/abc-123-def.mp4"
+  "url": "https://upload.raquibi.com/data/videos/abc-123-def.mp4"
 }
 ```
 
