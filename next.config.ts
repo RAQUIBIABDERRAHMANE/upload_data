@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
       bodySizeLimit: '5gb',
     },
   },
+
+  // Map /data/* URL to the /api/data/* endpoint
+  async rewrites() {
+    return [
+      {
+        source: '/data/:path*',
+        destination: '/api/data/:path*',
+      },
+    ];
+  },
 };
 
 export default nextConfig;

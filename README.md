@@ -183,6 +183,14 @@ client_max_body_size 5G;
 ```
 - Check PM2/Node.js process limits
 
+## 📁 File Serving
+
+Files are served directly through Next.js via port 3000 (or whichever port you use) using a custom API proxy. 
+
+- **URL Pattern**: `https://your-domain.com/data/type/filename`
+- **Internal Mapping**: `/data/*` -> `pages/api/data/[...path].ts`
+- **Features**: Supports video streaming (Range requests) and secure file access.
+
 ## 📝 API Reference
 
 ### POST `/api/upload`
