@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
+import Link from 'next/link';
 
 export default function UploadPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -122,8 +123,16 @@ export default function UploadPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 flex items-center justify-center p-4">
       <div className="w-full max-w-2xl">
-        {/* Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 relative">
+          <Link
+            href="/files"
+            className="absolute right-0 top-0 text-sm font-medium text-purple-300 hover:text-white bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition-all duration-300 flex items-center"
+          >
+            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+            </svg>
+            View Gallery
+          </Link>
           <h1 className="text-5xl font-bold text-white mb-3 tracking-tight">
             File Upload Platform
           </h1>
